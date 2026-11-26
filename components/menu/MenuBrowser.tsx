@@ -101,7 +101,7 @@ export default function MenuBrowser() {
             </label>
           </div>
 
-          <div className="sticky top-45 z-30 border-b border-charcoal/10 bg-cream/95 backdrop-blur-md">
+          <div className="sticky top-36 z-30 border-b border-charcoal/10 bg-cream/95 shadow-md rounded-xl my-2 backdrop-blur-md">
             <div className="container-site">
               <div className="overflow-x-auto overscroll-x-contain">
                 <div className="flex w-max min-w-full items-center gap-3 py-4">

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import SiteHeader from "@/components/layout/SiteHeader";
-import SiteFooter from "@/components/layout/SiteFooter";
+
 import MenuBrowser from "@/components/menu/MenuBrowser";
 
 export const metadata: Metadata = {
@@ -12,11 +11,11 @@ export const metadata: Metadata = {
 export default function MenuPage() {
   return (
     <>
-      <SiteHeader />
+      
       <main className="flex-1">
         <MenuBrowser />
       </main>
-      <SiteFooter />
+    
     </>
   );
 }

@@ -4,6 +4,9 @@ import "./globals.css";
 
 import { siteConfig } from "@/lib/site-config";
 import { MenuProvider } from "@/components/menu/MenuProvider";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
+import WhatsAppFloat from "@/components/shared/WhatsAppFloat";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,7 +49,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <MenuProvider>{children}</MenuProvider>
+        <MenuProvider>
+          <SiteHeader />
+          {children}
+          <WhatsAppFloat />
+          <SiteFooter />
+          </MenuProvider>
       </body>
     </html>
   );
