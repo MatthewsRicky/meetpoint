@@ -1,26 +1,94 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-charcoal: #181515;
+  --color-charcoal-soft: #24201e;
+  --color-orange: #f07826;
+  --color-orange-dark: #d96118;
+  --color-cream: #f4f0e8;
+  --color-white: #ffffff;
+  --color-muted: #a7a09a;
+  --color-green: #6c8f1d;
+  --color-terracotta: #a65b36;
+  --color-beige: #d2c1a6;
+
+  --background: var(--color-cream);
+  --foreground: var(--color-charcoal);
+
+  --container-width: 1280px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-charcoal: var(--color-charcoal);
+  --color-charcoal-soft: var(--color-charcoal-soft);
+  --color-orange: var(--color-orange);
+  --color-orange-dark: var(--color-orange-dark);
+  --color-cream: var(--color-cream);
+  --color-muted: var(--color-muted);
+  --color-leaf: var(--color-green);
+  --color-terracotta: var(--color-terracotta);
+  --color-beige: var(--color-beige);
+
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+.container-site {
+  width: min(100% - 2.5rem, var(--container-width));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.section-heading {
+  max-width: 680px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .container-site {
+    width: min(100% - 4rem, var(--container-width));
+  }
 }
