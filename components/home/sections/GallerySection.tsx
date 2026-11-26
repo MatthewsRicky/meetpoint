@@ -22,7 +22,7 @@ export default function GallerySection() {
           </Link>
         </div>
 
-        <div className="grid auto-rows-[190px] grid-cols-2 gap-4 md:auto-rows-[240px] md:grid-cols-3">
+        <div className="grid auto-rows-[190px] grid-cols-2 gap-4 md:auto-rows-[240px] md:grid-cols-3 overflow-hidden rounded-xl">
           {galleryImages.map((image) => (
             <div
               key={image.src}

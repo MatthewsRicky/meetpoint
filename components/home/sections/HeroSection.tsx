@@ -1,6 +1,9 @@
+"use client"
+
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import { motion } from "framer-motion";
 
 export default function HeroSection() {
   return (
@@ -17,28 +20,91 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/65 to-charcoal/20" />
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent" />
 
-      <div className="container-site relative flex min-h-[650px] items-center py-24 md:min-h-[760px]">
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: {
+            transition: {
+              staggerChildren: 0.14,
+              delayChildren: 0.15,
+            },
+          },
+        }}
+        className="container-site relative flex min-h-[650px] items-center py-24 md:min-h-[760px]"
+      >
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-orange">
-            <span className="h-px w-9 bg-orange" />
+          <motion.span
+            variants={{
+              hidden: { opacity: 0, y: 15 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.55 },
+              },
+            }}
+            className="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-orange"
+          >
+            <motion.span
+              variants={{
+                hidden: { opacity: 0, y: 15 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.55 },
+                },
+              }}
+              className="h-px w-9 bg-orange"
+            />
             Turkish & Mediterranean Dining
-          </span>
+          </motion.span>
 
-          <h1 className="mt-6 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+          <motion.h1
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.65 },
+              },
+            }}
+            className="mt-6 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
+          >
             Good food.
             <br />
             Great moments.
             <br />
             <span className="text-orange">Meetpoint.</span>
-          </h1>
+          </motion.h1>
 
-          <p className="mt-6 max-w-xl text-base leading-8 text-white/75 md:text-lg">
+          <motion.p
+            variants={{
+              hidden: { opacity: 0, y: 15 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.55 },
+              },
+            }}
+            className="mt-6 max-w-xl text-base leading-8 text-white/75 md:text-lg"
+          >
             Discover a welcoming dining experience with Turkish-inspired
             flavours, satisfying meals and something for every occasion in Diani
             Beach.
-          </p>
+          </motion.p>
 
-          <div className="mt-9 flex flex-wrap gap-4">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 12 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.5 },
+              },
+            }}
+            className="mt-9 flex flex-wrap gap-4"
+          >
             <Link
               href="/menu"
               className="rounded-full bg-orange px-8 py-4 text-sm font-bold text-white transition hover:bg-orange-dark"
@@ -52,13 +118,13 @@ export default function HeroSection() {
             >
               Find Meetpoint
             </Link>
-          </div>
+          </motion.div>
 
           <p className="mt-10 text-sm text-white/60">
             {siteConfig.location.address} · {siteConfig.location.area}
           </p>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { Bike } from "lucide-react";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import { Reveal } from "@/components/motion/Reveal";
 
 const deliveryUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
   "Hello Meetpoint, I would like to enquire about placing a delivery order.",
@@ -23,19 +24,23 @@ export default function DeliverySection() {
         </div>
 
         {/* Content */}
+
         <div className="max-w-xl text-white">
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-white/75">
-            Good food, delivered
-          </span>
+          <Reveal>
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-white/75">
+              Good food, delivered
+            </span>
 
-          <h2 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">
-            Your Meetpoint favourites, wherever you are.
-          </h2>
+            <h2 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">
+              Your Meetpoint favourites, wherever you are.
+            </h2>
 
-          <p className="mt-5 leading-8 text-white/85">
-            Enjoy Meetpoint's food from the comfort of your home. Explore our
-            menu and contact the team to enquire about placing a delivery order.
-          </p>
+            <p className="mt-5 leading-8 text-white/85">
+              Enjoy Meetpoint's food from the comfort of your home. Explore our
+              menu and contact the team to enquire about placing a delivery
+              order.
+            </p>
+          </Reveal>
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link

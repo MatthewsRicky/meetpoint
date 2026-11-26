@@ -36,11 +36,11 @@ export default function MenuPreviewSection() {
               href="/menu"
               className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition hover:border-orange/60"
             >
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                 <Image
                   src={
                     categoryImages[category.id] ??
-                    "/images/home/hero-dining.jpg"
+                    "/images/gallery/fromtheocean.png"
                   }
                   alt={category.name}
                   width={600}
